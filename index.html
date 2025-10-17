@@ -1,0 +1,140 @@
+
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>SHALOM EYE CARE - Retina Report</title><link rel="manifest" href="/manifest.json"><style>
+:root{--accent:#0aa3ff;--muted:#666;--text:#111}
+html,body{margin:0;padding:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial;background:#fff;color:var(--text)}
+.app{max-width:8.27in;margin:8px auto;padding:10px;box-sizing:border-box}
+.header{display:flex;align-items:center;gap:12px;padding:6px 8px;border-bottom:1px solid #eee}
+.logo{width:140px;height:auto}
+.title{flex:1}
+h1{margin:0;font-size:18px;color:var(--accent);font-weight:700}
+.subtitle{font-size:12px;color:var(--muted);margin-top:4px}
+.form-area{display:flex;gap:12px;padding:18px 8px 8px 8px;box-sizing:border-box}
+.left{width:2.4in;padding-right:8px;box-sizing:border-box;padding-top:1.0in}
+.field{margin-bottom:36px;font-size:13px}
+label{display:block;font-weight:700;margin-bottom:8px;font-size:12px;color:var(--text)}
+input[type=text], input[type=date], textarea, select{width:100%;padding:8px;border-radius:6px;border:1px solid #ccc;background:transparent;color:var(--text);box-sizing:border-box;font-size:13px}
+textarea{min-height:110px;resize:vertical}
+.right{flex:1;display:flex;flex-direction:column;align-items:center;gap:18px;padding-left:8px;box-sizing:border-box}
+.img-slot{width:6in;height:4in;border:1px solid #999;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#f8f8f8}
+.img-slot img{width:100%;height:100%;object-fit:cover}
+.actions{display:flex;gap:8px;flex-wrap:wrap;padding:10px 8px}
+button{background:var(--accent);border:none;color:#012; padding:10px 12px;border-radius:8px;font-weight:700;cursor:pointer}
+button.secondary{background:transparent;border:1px solid #ccc;color:var(--text);padding:8px 10px}
+.note{font-size:12px;color:var(--muted);margin-top:6px}
+.print-wrapper{width:8.27in;padding:0.35in;box-sizing:border-box;background:#fff;color:#000}
+.footer{margin-top:8px;padding:8px 12px;font-size:12px;color:#333;border-top:1px solid #eee;text-align:center}
+.toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);padding:10px 14px;border-radius:10px;color:white;box-shadow:0 6px 18px rgba(0,0,0,0.4);z-index:9999;opacity:0;transition:opacity .35s,transform .35s}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+.toast.info{background:#177fbf;}
+.toast.success{background:#16a34a;}
+.toast.error{background:#dc2626;}
+@media print{ .actions, .note, .toast, #formInputs{display:none!important} body{background:#fff} .app{margin:0} }
+</style></head><body>
+<div class="app" id="app">
+  <div class="header">
+    <img src="assets/shalom_logo.png" class="logo" alt="Shalom Logo" id="logoImg" />
+    <div class="title">
+      <h1>SHALOM EYE CARE SPECIALIST HOSPITAL</h1>
+      <div class="subtitle">#150 Aba/Owerri Road, Aba, Abia State · E-mail: shalomeye_specialistshops@yahoo.com</div>
+      <div class="subtitle">RETINA/FUNDUS PHOTOGRAPH INVESTIGATION PAPER</div>
+    </div>
+    <div style="width:160px;text-align:right;font-size:13px;color:var(--text)">
+      <div style="margin-bottom:6px"><strong>Our Ref:</strong><br/><input id="ourRef" type="text" style="width:100%;padding:6px;margin-top:6px"/></div>
+      <div style="margin-top:8px"><strong>Date:</strong><br/><input id="date" type="date" style="width:100%;padding:6px;margin-top:6px"/></div>
+    </div>
+  </div>
+
+  <div id="formInputs" class="note" style="padding:8px 4px">
+    <div style="display:flex;gap:8px;margin-bottom:8px">
+      <input id="nameInput" placeholder="Patient name" style="flex:1;padding:8px;border-radius:6px;border:1px solid #ccc"/>
+      <input id="ageInput" placeholder="Age / DOB" style="width:160px;padding:8px;border-radius:6px;border:1px solid #ccc"/>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:8px">
+      <select id="sexInput" style="width:160px;padding:8px;border-radius:6px;border:1px solid #ccc">
+        <option value="">Sex</option><option>Male</option><option>Female</option><option>Other</option>
+      </select>
+      <input id="phoneInput" placeholder="Phone number" style="flex:1;padding:8px;border-radius:6px;border:1px solid #ccc"/>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:8px">
+      <input id="addressInput" placeholder="Address" style="flex:1;padding:8px;border-radius:6px;border:1px solid #ccc"/>
+      <input id="occupationInput" placeholder="Occupation" style="width:180px;padding:8px;border-radius:6px;border:1px solid #ccc"/>
+    </div>
+    <div style="margin-bottom:8px">
+      <textarea id="caseInput" placeholder="Case History / Diagnosis" style="width:100%;min-height:100px;padding:8px;border-radius:6px;border:1px solid #ccc"></textarea>
+    </div>
+    <div class="note">Tip: Fill fields above and press <strong>Fill preview</strong> to populate printable report on the right.</div>
+  </div>
+
+  <div class="form-area" id="formArea">
+    <div class="left" id="leftColumn">
+      <div class="field"><label>Patient name</label><div id="name" class="value"></div></div>
+      <div class="field"><label>Age / DOB</label><div id="ageDob" class="value"></div></div>
+      <div class="field"><label>Sex</label><div id="sex" class="value"></div></div>
+      <div class="field"><label>Phone number</label><div id="phone" class="value"></div></div>
+      <div class="field"><label>Address</label><div id="address" class="value"></div></div>
+      <div class="field"><label>Occupation</label><div id="occupation" class="value"></div></div>
+      <div class="field"><label>Case History / Diagnosis</label><div id="caseHistory" class="value" style="min-height:120px"></div></div>
+    </div>
+    <div class="right" id="rightColumn">
+      <div style="align-self:flex-end;font-size:13px;color:var(--muted)"><strong>Right Eye (6 × 4 inches)</strong></div>
+      <div class="img-slot" id="rightSlot">Right Eye (6x4)</div>
+      <div style="align-self:flex-end;font-size:13px;color:var(--muted)"><strong>Left Eye (6 × 4 inches)</strong></div>
+      <div class="img-slot" id="leftSlot">Left Eye (6x4)</div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button id="fillPreview">Fill preview</button>
+    <button id="chooseRight">Choose Right</button>
+    <button id="chooseLeft">Choose Left</button>
+    <button id="printPreview">🖨️ Print (Browser Preview)</button>
+    <button id="generatePdf">📄 Generate PDF Preview</button>
+    <button id="downloadPdf" class="secondary">Download PDF</button>
+    <button id="saveLocal" class="secondary">Save locally</button>
+    <button id="loadLocal" class="secondary">Load saved</button>
+    <button id="exportCsv" class="secondary">Export CSV</button>
+  </div>
+
+  <div class="footer">MEDICAL DIRECTOR: D.R. BENJAMIN UCHENNA ADUKWU, MBBS (Jos), FMCoph — CONSULTANT OPHTHALMOLOGIST / OPHTHALMIC SURGEON<br/>Thank you for visiting Shalom Eye Care Specialist Hospital — Caring for your vision with excellence.</div>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.9.3/dist/html2pdf.bundle.min.js"></script>
+<script>
+const rightSlot=document.getElementById('rightSlot');
+const leftSlot=document.getElementById('leftSlot');
+const chooseRight=document.getElementById('chooseRight');
+const chooseLeft=document.getElementById('chooseLeft');
+const fillPreviewBtn=document.getElementById('fillPreview');
+const printPreviewBtn=document.getElementById('printPreview');
+const generatePdfBtn=document.getElementById('generatePdf');
+const downloadPdfBtn=document.getElementById('downloadPdf');
+const saveLocalBtn=document.getElementById('saveLocal');
+const loadLocalBtn=document.getElementById('loadLocal');
+const exportCsvBtn=document.getElementById('exportCsv');
+const toastEl=document.getElementById('toast');
+let rightImage=null,leftImage=null;
+function showToast(msg,type='info'){ toastEl.textContent=msg; toastEl.className='toast show '+(type==='success'?'success':type==='error'?'error':'info'); if(navigator.vibrate){ if(type==='success') navigator.vibrate([50,30,50]); else if(type==='error') navigator.vibrate([100,50,100]); else navigator.vibrate(40); } try{ const audio=new Audio(type==='error'?'https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg':'https://actions.google.com/sounds/v1/cartoon/pop.ogg'); audio.volume=0.25; audio.play().catch(()=>{}); }catch(e){} setTimeout(()=>{ toastEl.className='toast'; },4200); }
+function fileToDataUrl(file){ return new Promise(res=>{ const r=new FileReader(); r.onload=e=>res(e.target.result); r.readAsDataURL(file); }); }
+async function pickImage(side){ const input=document.createElement('input'); input.type='file'; input.accept='image/*'; input.onchange=async(e)=>{ const f=e.target.files[0]; if(!f) return; const dataURL=await fileToDataUrl(f); if(side==='right'){ rightImage={fileName:f.name,dataURL}; renderImage(rightSlot,dataURL);} else { leftImage={fileName:f.name,dataURL}; renderImage(leftSlot,dataURL);} }; input.click(); }
+function renderImage(container,dataURL){ container.innerHTML=''; const img=document.createElement('img'); img.src=dataURL; container.appendChild(img); }
+function populatePreview(){ document.getElementById('name').textContent=document.getElementById('nameInput').value||''; document.getElementById('ageDob').textContent=document.getElementById('ageInput').value||''; document.getElementById('sex').textContent=document.getElementById('sexInput').value||''; document.getElementById('phone').textContent=document.getElementById('phoneInput').value||''; document.getElementById('address').textContent=document.getElementById('addressInput').value||''; document.getElementById('occupation').textContent=document.getElementById('occupationInput').value||''; document.getElementById('caseHistory').textContent=document.getElementById('caseInput').value||''; const d=document.getElementById('dateInput')?document.getElementById('dateInput').value:''; if(d) document.getElementById('date').value=d; }
+fillPreviewBtn.addEventListener('click',()=>{ populatePreview(); showToast('Preview updated','success'); });
+function openPrintPreview(){ populatePreview(); const pw=document.createElement('div'); pw.style.width='8.27in'; pw.style.padding='0.35in'; pw.style.boxSizing='border-box'; pw.style.background='#fff'; pw.style.color='#000'; pw.innerHTML=`<div style="display:flex;align-items:center;gap:12px;margin-bottom:8px"><div style="width:140px"><img src="assets/shalom_logo.png" style="width:100%"/></div><div style="flex:1"><div style="font-size:18px;font-weight:700;color:#0aa3ff">SHALOM EYE CARE SPECIALIST HOSPITAL</div><div style="font-size:12px;color:#666">#150 Aba/Owerri Road, Aba, Abia State · E-mail: shalomeye_specialistshops@yahoo.com</div></div><div style="width:160px;text-align:right">Date: ${document.getElementById('date').value||''}</div></div><div style="display:flex;gap:12px"><div style="width:2.4in"><div style="font-weight:700">Patient name</div><div style="margin-bottom:12px">${escapeHtml(document.getElementById('name').textContent||'')}</div><div style="font-weight:700">Age / DOB</div><div style="margin-bottom:12px">${escapeHtml(document.getElementById('ageDob').textContent||'')}</div><div style="font-weight:700">Sex</div><div style="margin-bottom:12px">${escapeHtml(document.getElementById('sex').textContent||'')}</div><div style="font-weight:700">Phone</div><div style="margin-bottom:12px">${escapeHtml(document.getElementById('phone').textContent||'')}</div><div style="font-weight:700">Address</div><div style="margin-bottom:12px">${escapeHtml(document.getElementById('address').textContent||'')}</div><div style="font-weight:700">Occupation</div><div style="margin-bottom:12px">${escapeHtml(document.getElementById('occupation').textContent||'')}</div><div style="font-weight:700;margin-top:8px">Case History / Diagnosis</div><div style="margin-top:4px">${escapeHtml(document.getElementById('caseHistory').textContent||'')}</div></div><div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:12px"><div style="width:6in;height:4in;border:1px solid #000;overflow:hidden">${ rightImage? `<img src='${rightImage.dataURL}' style='width:100%;height:100%;object-fit:cover'/>` : '&nbsp;' }</div><div style="width:6in;height:4in;border:1px solid #000;overflow:hidden">${ leftImage? `<img src='${leftImage.dataURL}' style='width:100%;height:100%;object-fit:cover'/>` : '&nbsp;' }</div></div></div><div style="margin-top:8px;font-size:12px;text-align:center">MEDICAL DIRECTOR: D.R. BENJAMIN UCHENNA ADUKWU, MBBS (Jos), FMCoph — CONSULTANT OPHTHALMOLOGIST / OPHTHALMIC SURGEON<br/>Thank you for visiting Shalom Eye Care Specialist Hospital — Caring for your vision with excellence.</div>`; const w=window.open('','_blank'); w.document.write('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Print Preview</title></head><body>'); w.document.write(pw.innerHTML); w.document.write('</body></html>'); w.document.close(); w.focus(); setTimeout(()=> w.print(), 600); }
+function generatePdf(){ populatePreview(); if(!document.getElementById('name').textContent.trim()){ showToast('Please enter patient name','error'); return; } const node=document.createElement('div'); node.style.width='8.27in'; node.style.padding='0.35in'; node.style.boxSizing='border-box'; node.style.background='#fff'; node.style.color='#000'; node.innerHTML=`<div style="display:flex;align-items:center;gap:12px;margin-bottom:8px"><div style="width:140px"><img src="assets/shalom_logo.png" style="width:100%"/></div><div style="flex:1"><div style="font-size:18px;font-weight:700;color:#0aa3ff">SHALOM EYE CARE SPECIALIST HOSPITAL</div><div style="font-size:12px;color:#666">#150 Aba/Owerri Road, Aba, Abia State · E-mail: shalomeye_specialistshops@yahoo.com</div></div><div style="width:160px;text-align:right">Date: ${document.getElementById('date').value||''}</div></div><div style="display:flex;gap:12px"><div style="width:2.4in"><div style="font-weight:700">Patient name</div><div style="margin-bottom:12px">${escapeHtml(document.getElementById('name').textContent||'')}</div><div style="font-weight:700">Age / DOB</div><div style="margin-bottom:12px">${escapeHtml(document.getElementById('ageDob').textContent||'')}</div><div style="font-weight:700">Sex</div><div style="margin-bottom:12px">${escapeHtml(document.getElementById('sex').textContent||'')}</div><div style="font-weight:700">Phone</div><div style="margin-bottom:12px">${escapeHtml(document.getElementById('phone').textContent||'')}</div><div style="font-weight:700">Address</div><div style="margin-bottom:12px">${escapeHtml(document.getElementById('address').textContent||'')}</div><div style="font-weight:700">Occupation</div><div style="margin-bottom:12px">${escapeHtml(document.getElementById('occupation').textContent||'')}</div><div style="font-weight:700;margin-top:8px">Case History / Diagnosis</div><div style="margin-top:4px">${escapeHtml(document.getElementById('caseHistory').textContent||'')}</div></div><div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:12px"><div style="width:6in;height:4in;border:1px solid #000;overflow:hidden">${ rightImage? `<img src='${rightImage.dataURL}' style='width:100%;height:100%;object-fit:cover'/>` : '&nbsp;' }</div><div style="width:6in;height:4in;border:1px solid #000;overflow:hidden">${ leftImage? `<img src='${leftImage.dataURL}' style='width:100%;height:100%;object-fit:cover'/>` : '&nbsp;' }</div></div></div><div style="margin-top:8px;font-size:12px;text-align:center">MEDICAL DIRECTOR: D.R. BENJAMIN UCHENNA ADUKWU, MBBS (Jos), FMCoph — CONSULTANT OPHTHALMOLOGIST / OPHTHALMIC SURGEON<br/>Thank you for visiting Shalom Eye Care Specialist Hospital — Caring for your vision with excellence.</div>`; document.body.appendChild(node); const opt={margin:0.25,filename:`${sanitizeFilename(document.getElementById('name').textContent)}_${(new Date()).toISOString().slice(0,10)}.pdf`,image:{type:'jpeg',quality:0.98},html2canvas:{scale:3,useCORS:true,allowTaint:true},jsPDF:{unit:'in',format:'a4',orientation:'portrait'}}; html2pdf().set(opt).from(node).toPdf().get('pdf').then(function(pdf){ const blob=pdf.output('blob'); const url=URL.createObjectURL(blob); window.open(url,'_blank'); document.body.removeChild(node); showToast('PDF created','success'); }).catch(err=>{ console.error(err); document.body.removeChild(node); showToast('PDF error','error'); }); }
+document.getElementById('generatePdf').addEventListener('click',generatePdf);
+document.getElementById('downloadPdf').addEventListener('click',()=>{ generatePdf(); });
+function saveToLocal(){ const data={ ourRef:document.getElementById('ourRef').value||'', date:document.getElementById('date').value||'', name:document.getElementById('nameInput').value||'', ageDob:document.getElementById('ageInput').value||'', sex:document.getElementById('sexInput').value||'', phone:document.getElementById('phoneInput').value||'', address:document.getElementById('addressInput').value||'', occupation:document.getElementById('occupationInput').value||'', caseHistory:document.getElementById('caseInput').value||'', rightImage:rightImage, leftImage:leftImage, _savedAt:new Date().toISOString() }; localStorage.setItem('shalom_retina_entry_v4',JSON.stringify(data)); showToast('Saved locally','success'); }
+function loadFromLocal(){ const raw=localStorage.getItem('shalom_retina_entry_v4'); if(!raw){ showToast('No saved entries','error'); return; } const d=JSON.parse(raw); document.getElementById('ourRef').value=d.ourRef||''; document.getElementById('date').value=d.date||''; document.getElementById('nameInput').value=d.name||''; document.getElementById('ageInput').value=d.ageDob||''; document.getElementById('sexInput').value=d.sex||''; document.getElementById('phoneInput').value=d.phone||''; document.getElementById('addressInput').value=d.address||''; document.getElementById('occupationInput').value=d.occupation||''; document.getElementById('caseInput').value=d.caseHistory||''; rightImage=d.rightImage||null; leftImage=d.leftImage||null; if(rightImage) renderImage(document.getElementById('rightSlot'), rightImage.dataURL); if(leftImage) renderImage(document.getElementById('leftSlot'), leftImage.dataURL); populatePreview(); showToast('Loaded saved entry','success'); }
+function exportCsv(){ const raw=localStorage.getItem('shalom_retina_entry_v4'); if(!raw){ showToast('No saved entry to export','error'); return; } const d=JSON.parse(raw); const header=['ourRef','date','name','ageDob','sex','phone','address','occupation','caseHistory','rightImage','leftImage','savedAt']; const row=[d.ourRef||'',d.date||'',d.name||'',d.ageDob||'',d.sex||'',d.phone||'',d.address||'',d.occupation||'', (d.caseHistory||'').replace(/\n/g,' '), d.rightImage?.fileName||'', d.leftImage?.fileName||'', d._savedAt||'']; const csv=[header,row].map(r=> r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n'); const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`shalom_entry_${(new Date()).toISOString().slice(0,10)}.csv`; a.click(); showToast('CSV exported','success'); }
+document.getElementById('saveLocal').addEventListener('click',saveToLocal); document.getElementById('loadLocal').addEventListener('click',loadFromLocal); document.getElementById('exportCsv').addEventListener('click',exportCsv);
+function renderImage(container,dataURL){ container.innerHTML=''; const img=document.createElement('img'); img.src=dataURL; container.appendChild(img); }
+function populatePreview(){ document.getElementById('name').textContent=document.getElementById('nameInput').value||''; document.getElementById('ageDob').textContent=document.getElementById('ageInput').value||''; document.getElementById('sex').textContent=document.getElementById('sexInput').value||''; document.getElementById('phone').textContent=document.getElementById('phoneInput').value||''; document.getElementById('address').textContent=document.getElementById('addressInput').value||''; document.getElementById('occupation').textContent=document.getElementById('occupationInput').value||''; document.getElementById('caseHistory').textContent=document.getElementById('caseInput').value||''; const d=document.getElementById('date').value||''; if(d) document.getElementById('date').value=d; }
+document.getElementById('fillPreview').addEventListener('click',()=>{ populatePreview(); showToast('Preview updated','success'); });
+function showToast(msg,type='info'){ toastEl.textContent=msg; toastEl.className='toast show '+(type==='success'?'success':type==='error'?'error':'info'); setTimeout(()=>{ toastEl.className='toast'; },4200); }
+if(!document.getElementById('date').value) document.getElementById('date').value=new Date().toISOString().slice(0,10);
+</script>
+</body>
+</html>

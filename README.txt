@@ -1,0 +1,1 @@
+Shalom Retina - production-ready dist (v4). Contains chosen logo and updated print layout (A4 portrait, two 6x4 images stacked on right).\nTo host: upload contents to GitHub Pages or any static host.\n
